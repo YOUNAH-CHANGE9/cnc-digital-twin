@@ -1,0 +1,23 @@
+# CNC 디지털 트윈 - 로컬 개발용 MQTT 브로커
+# 프로젝트 이름과 컨테이너 이름을 고정해 다른 Docker 리소스와 충돌하지 않게 합니다.
+#   시작: docker compose up -d --wait
+#   중지: docker compose down        (이 프로젝트의 컨테이너만 제거)
+name: cnc-digital-twin
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.20
+    container_name: cnc-twin-mosquitto
+    restart: "no"
+    ports:
+      # 호스트의 루프백(127.0.0.1)에만 바인딩 → 외부 네트워크에 노출되지 않음
+      - "127.0.0.1:1883:1883"   # MQTT TCP (Python, Unity)
+      - "127.0.0.1:9001:9001"   # MQTT over WebSocket (브라우저)
+    volumes:
+      - ./broker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-h", "127.0.0.1", "-p", "1883", "-t", "$$SYS/broker/uptime", "-C", "1", "-W", "3"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 2s
