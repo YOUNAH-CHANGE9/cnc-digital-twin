@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://b1wjpnd8wstip"]
+
+[ext_resource type="Script" uid="uid://riv6cavxo5xg" path="res://spindle.gd" id="1_2h866"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_kdguk"]
+size = Vector3(3, 0.4, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gq15m"]
+size = Vector3(2.2, 0.2, 1.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6326u"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_7rr3b"]
+size = Vector3(0.05, 0.3, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6326u"]
+size = Vector3(0.3, 2.4, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1ylky"]
+size = Vector3(2.7, 0.3, 0.5)
+
+[node name="CNCMachine" type="Node3D" unique_id=696736834]
+
+[node name="MachineBody" type="MeshInstance3D" parent="." unique_id=2107352051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_kdguk")
+
+[node name="WorkTable" type="MeshInstance3D" parent="." unique_id=1913762557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.1)
+mesh = SubResource("BoxMesh_gq15m")
+
+[node name="Spindle" type="MeshInstance3D" parent="." unique_id=446934624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1.1)
+mesh = SubResource("CylinderMesh_6326u")
+script = ExtResource("1_2h866")
+
+[node name="RotationMarker" type="MeshInstance3D" parent="Spindle" unique_id=269770261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0, 0)
+mesh = SubResource("BoxMesh_7rr3b")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=323694956]
+transform = Transform3D(0.8290376, -0.14472976, 0.54013884, 0, 0.9659258, 0.25881904, -0.5591929, -0.21457072, 0.8007888, 4, 3, 6)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2075883504]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="LeftColumn" type="MeshInstance3D" parent="." unique_id=282340457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.9, -0.7)
+mesh = SubResource("BoxMesh_6326u")
+
+[node name="RightColumn" type="MeshInstance3D" parent="." unique_id=1154814630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.9, -0.7)
+mesh = SubResource("BoxMesh_6326u")
+
+[node name="TopBeam" type="MeshInstance3D" parent="." unique_id=1129218368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -0.7)
+mesh = SubResource("BoxMesh_1ylky")

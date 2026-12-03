@@ -53,3 +53,6 @@ unity/**/*.opendb
 unity/**/*.VC.db
 unity/**/sysinfo.txt
 unity/**/crashlytics-build.properties
+
+# ---- Godot ----
+.godot/
