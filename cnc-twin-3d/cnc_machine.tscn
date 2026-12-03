@@ -36,6 +36,7 @@ mesh = SubResource("BoxMesh_gq15m")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1.1)
 mesh = SubResource("CylinderMesh_6326u")
 script = ExtResource("1_2h866")
+rpm = 30.0
 
 [node name="RotationMarker" type="MeshInstance3D" parent="Spindle" unique_id=269770261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0, 0)
