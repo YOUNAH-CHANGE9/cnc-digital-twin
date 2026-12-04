@@ -11,7 +11,7 @@
 | `sim/cnc/{id}/telemetry` | 설비 → 전체 | 0 | ✗ | 센서 데이터, 기본 10Hz |
 | `sim/cnc/{id}/online` | 설비 → 전체 | 1 | ✓ | `online` / `offline` (Last Will) |
 
-브로커: TCP `127.0.0.1:1883` (Python, Unity), WebSocket `ws://127.0.0.1:9001` (브라우저)
+브로커: TCP `127.0.0.1:1883` (Python, Godot), WebSocket `ws://127.0.0.1:9001` (브라우저)
 
 ## cmd
 

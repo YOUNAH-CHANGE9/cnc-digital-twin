@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b1wjpnd8wstip"]
 
 [ext_resource type="Script" uid="uid://riv6cavxo5xg" path="res://spindle.gd" id="1_2h866"]
+[ext_resource type="Script" uid="uid://cmaw8deyuv55q" path="res://cnc_twin_link.gd" id="2_link"]
+[ext_resource type="Script" uid="uid://hi3vao7t8b1j" path="res://twin_hud.gd" id="3_hud"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_kdguk"]
 size = Vector3(3, 0.4, 2)
@@ -36,7 +38,7 @@ mesh = SubResource("BoxMesh_gq15m")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1.1)
 mesh = SubResource("CylinderMesh_6326u")
 script = ExtResource("1_2h866")
-rpm = 30.0
+link_path = NodePath("../MqttLink")
 
 [node name="RotationMarker" type="MeshInstance3D" parent="Spindle" unique_id=269770261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0, 0)
@@ -59,3 +61,18 @@ mesh = SubResource("BoxMesh_6326u")
 [node name="TopBeam" type="MeshInstance3D" parent="." unique_id=1129218368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -0.7)
 mesh = SubResource("BoxMesh_1ylky")
+
+[node name="MqttLink" type="Node" parent="."]
+script = ExtResource("2_link")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="StatusLabel" type="Label" parent="HUD"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 812.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 16
+script = ExtResource("3_hud")
+link_path = NodePath("../../MqttLink")
+spindle_path = NodePath("../../Spindle")
